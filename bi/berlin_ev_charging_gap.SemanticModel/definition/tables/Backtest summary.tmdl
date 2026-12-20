@@ -1,0 +1,50 @@
+table 'Backtest summary'
+	lineageTag: 5ac2ec8a-e551-4f02-be9d-d24d171bf8e0
+
+	column ranking
+		dataType: string
+		lineageTag: a912ffa0-48f6-4c02-a212-f38e5d550fc2
+		summarizeBy: none
+		sourceColumn: ranking
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision_at_50
+		dataType: double
+		formatString: 0%
+		lineageTag: 567868f7-b768-4002-b44a-ec0fbab50fc6
+		summarizeBy: sum
+		sourceColumn: precision_at_50
+
+		annotation SummarizationSetBy = Automatic
+
+	column spearman
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4b1906fb-4d60-4f82-8010-c8641bcc9392
+		summarizeBy: sum
+		sourceColumn: spearman
+
+		annotation SummarizationSetBy = Automatic
+
+	column roc_auc
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9070fc54-6d98-4f78-b171-72806b181b83
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Backtest summary' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "backtest_summary.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ranking", type text}, {"precision_at_50", type number}, {"spearman", type number}, {"roc_auc", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -63,3 +63,6 @@ INTERVIEW_CHEAT_SHEET.md
 
 excel/top20_sites_import.txt
 ~$*
+
+# Power BI local cache and user settings
+bi/**/.pbi/

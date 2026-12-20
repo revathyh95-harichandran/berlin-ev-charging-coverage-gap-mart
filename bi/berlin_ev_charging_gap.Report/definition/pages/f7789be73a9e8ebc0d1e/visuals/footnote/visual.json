@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "footnote",
+  "position": {
+    "x": 20,
+    "y": 680,
+    "z": 11000,
+    "height": 36,
+    "width": 1240,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources: Bundesnetzagentur Ladesäulenregister 2026-12-08 (CC BY 4.0) · Amt für Statistik Berlin-Brandenburg, LOR 2021 (CC BY 3.0 DE) · SenStadt MSS residents 31.12.2024 · Umweltatlas DTV 2019 · © OpenStreetMap contributors (ODbL)",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

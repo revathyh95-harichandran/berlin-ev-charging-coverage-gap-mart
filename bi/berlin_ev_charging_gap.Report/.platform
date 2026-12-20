@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "berlin_ev_charging_gap"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ffd90af1-5492-40dc-bcaf-7a1f71067fd1"
+  }
+}

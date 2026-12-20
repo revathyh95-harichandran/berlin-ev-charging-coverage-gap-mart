@@ -1,0 +1,310 @@
+table Areas
+	lineageTag: 6bcdc4c7-bc67-4999-aad2-5561836e9e99
+
+	measure 'Public charge points' = SUM ( Areas[n_charge_points] )
+		formatString: #,0
+		lineageTag: 14fa9291-515b-4f4c-9a91-2bf080c428c6
+
+	measure 'Charge points per 1,000 residents' = DIVIDE ( SUM ( Areas[n_charge_points] ) * 1000, SUM ( Areas[residents] ) )
+		formatString: 0.00
+		lineageTag: 93a6d434-3a83-4da8-b7a7-6c8551587466
+
+	measure 'Areas with zero charge points' = CALCULATE ( COUNTROWS ( Areas ), Areas[n_charge_points] = 0 ) + 0
+		formatString: #,0
+		lineageTag: 78a7aa34-89f2-418f-9102-2cfc48970f1a
+
+	measure 'Median coverage within 300 m' = MEDIAN ( Areas[coverage_share] )
+		formatString: 0%
+		lineageTag: 67e403e1-bc22-483b-8361-3a9c3a9c9403
+
+	column area_id
+		dataType: string
+		lineageTag: 69f752b3-67fe-40e6-9e7a-dcc185a83c18
+		summarizeBy: none
+		sourceColumn: area_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_name
+		dataType: string
+		lineageTag: f93e0c96-8c71-430c-bf9f-202bc0fcda9e
+		summarizeBy: none
+		sourceColumn: area_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 4982eda5-8c09-4bee-82b7-8e1a725101c7
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column district_id
+		dataType: string
+		lineageTag: 408788ef-97ec-4caa-a660-bb678c8a39eb
+		summarizeBy: none
+		sourceColumn: district_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column district_name
+		dataType: string
+		lineageTag: 6b95412b-abc6-4361-aa1b-1554f898b4fc
+		summarizeBy: none
+		sourceColumn: district_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 480f142a-8636-4ddf-a045-0f09b2589b91
+		summarizeBy: sum
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroid_x
+		dataType: double
+		formatString: 0
+		lineageTag: e5da47d1-04e5-44a2-a03f-0e2aba653ac7
+		summarizeBy: sum
+		sourceColumn: centroid_x
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroid_y
+		dataType: double
+		formatString: 0
+		lineageTag: bcc69e45-5ab7-44a3-974d-88890a384fcf
+		summarizeBy: sum
+		sourceColumn: centroid_y
+
+		annotation SummarizationSetBy = Automatic
+
+	column residents
+		dataType: int64
+		formatString: #,0
+		lineageTag: 01950383-fa15-4536-8599-9c91f4fb455b
+		summarizeBy: sum
+		sourceColumn: residents
+
+		annotation SummarizationSetBy = Automatic
+
+	column residents_per_km2
+		dataType: double
+		formatString: #,0
+		lineageTag: b4594e63-7339-4b9d-a926-cd6e0e27a9c7
+		summarizeBy: sum
+		sourceColumn: residents_per_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column traffic_vehicle_km_per_km2
+		dataType: double
+		formatString: #,0
+		lineageTag: 0cf7e113-2de8-4170-ad1b-9f7b77f92219
+		summarizeBy: sum
+		sourceColumn: traffic_vehicle_km_per_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_supermarkets
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ddaba54-2837-4b17-92f1-188520946035
+		summarizeBy: sum
+		sourceColumn: n_supermarkets
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_shopping
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e6136c-115d-4255-90f2-0a8e06428270
+		summarizeBy: sum
+		sourceColumn: n_shopping
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_parking
+		dataType: int64
+		formatString: 0
+		lineageTag: b267b689-8f95-42c9-9428-9fb730f04861
+		summarizeBy: sum
+		sourceColumn: n_parking
+
+		annotation SummarizationSetBy = Automatic
+
+	column stops_per_km2
+		dataType: double
+		formatString: 0.0
+		lineageTag: c8c1e00e-6ee2-4b8b-84ad-9c8aed5d6b4a
+		summarizeBy: sum
+		sourceColumn: stops_per_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_stations
+		dataType: int64
+		formatString: 0
+		lineageTag: dedf83c1-d097-4e17-83f7-3bb5aab0299e
+		summarizeBy: sum
+		sourceColumn: n_stations
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_charge_points
+		dataType: int64
+		formatString: 0
+		lineageTag: 57173020-c867-45b3-b6c8-fc5675644275
+		summarizeBy: sum
+		sourceColumn: n_charge_points
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_kw
+		dataType: double
+		formatString: #,0
+		lineageTag: 73b6bd9a-bda3-4430-8a4b-b27ca7d0a139
+		summarizeBy: sum
+		sourceColumn: total_kw
+
+		annotation SummarizationSetBy = Automatic
+
+	column charge_points_per_1000
+		dataType: double
+		formatString: 0.00
+		lineageTag: 47d1ed19-c34c-4fc6-9380-6813709b1d11
+		summarizeBy: sum
+		sourceColumn: charge_points_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column kw_per_1000
+		dataType: double
+		formatString: 0.0
+		lineageTag: f44ad8ba-ff7f-45f2-8919-f29744183a41
+		summarizeBy: sum
+		sourceColumn: kw_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_operators
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d11b74d-d323-4354-956e-0ad3374300a1
+		summarizeBy: sum
+		sourceColumn: n_operators
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhi
+		dataType: double
+		formatString: #,0
+		lineageTag: f7fe1524-9111-46e1-a8ee-38e563363b1a
+		summarizeBy: sum
+		sourceColumn: hhi
+
+		annotation SummarizationSetBy = Automatic
+
+	column coverage_share
+		dataType: double
+		formatString: 0%
+		lineageTag: 223fd319-bdf3-4f2d-a419-5109fee3306f
+		summarizeBy: sum
+		sourceColumn: coverage_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_scored
+		dataType: boolean
+		lineageTag: e8292593-02d9-40f0-8c71-5c16d2597d1d
+		summarizeBy: none
+		sourceColumn: is_scored
+
+		annotation SummarizationSetBy = Automatic
+
+	column demand_index
+		dataType: double
+		formatString: 0.00
+		lineageTag: 21be4725-bac7-496e-915c-dba30d4c9994
+		summarizeBy: sum
+		sourceColumn: demand_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column supply_index
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9deebf70-aa44-4561-9089-8e6ed85a59f0
+		summarizeBy: sum
+		sourceColumn: supply_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 09f254c4-3218-4302-bf5c-a1208eb70405
+		summarizeBy: sum
+		sourceColumn: gap_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ecbbcc0-c548-4cc2-8cf7-1f5d709b2196
+		summarizeBy: none
+		sourceColumn: gap_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_top20
+		dataType: boolean
+		lineageTag: 741dffd5-543d-4a89-a7e9-ce0c12ec8f46
+		summarizeBy: none
+		sourceColumn: is_top20
+
+		annotation SummarizationSetBy = Automatic
+
+	column candidate
+		dataType: string
+		lineageTag: 54d21d87-a6fd-43bf-8038-403e405f40ef
+		summarizeBy: none
+		sourceColumn: candidate
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_colour
+		dataType: string
+		lineageTag: 418fcb16-290c-4c5e-abef-9ffbc247d23c
+		summarizeBy: none
+		sourceColumn: map_colour
+
+		annotation SummarizationSetBy = Automatic
+
+	column accent_colour
+		dataType: string
+		lineageTag: fbd67496-5426-44ed-8b96-663ad661d9c3
+		summarizeBy: none
+		sourceColumn: accent_colour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Areas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "area_gap_score.csv"), [Delimiter=",", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"area_id", type text}, {"area_name", type text}, {"region_name", type text}, {"district_id", type text}, {"district_name", type text}, {"area_km2", type number}, {"centroid_x", type number}, {"centroid_y", type number}, {"residents", Int64.Type}, {"residents_per_km2", type number}, {"traffic_vehicle_km_per_km2", type number}, {"n_supermarkets", Int64.Type}, {"n_shopping", Int64.Type}, {"n_parking", Int64.Type}, {"stops_per_km2", type number}, {"n_stations", Int64.Type}, {"n_charge_points", Int64.Type}, {"total_kw", type number}, {"charge_points_per_1000", type number}, {"kw_per_1000", type number}, {"n_operators", Int64.Type}, {"hhi", type number}, {"coverage_share", type number}, {"demand_index", type number}, {"supply_index", type number}, {"gap_score", type number}, {"gap_rank", Int64.Type}, {"candidate", type text}, {"map_colour", type text}, {"accent_colour", type text}}, "en-US"),
+				    Logical = Table.TransformColumns(Typed, {{"is_scored", each _ = "True", type logical}, {"is_top20", each _ = "True", type logical}})
+				in
+				    Logical
+
+	annotation PBI_ResultType = Table
+

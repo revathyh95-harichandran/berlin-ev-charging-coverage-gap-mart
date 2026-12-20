@@ -44,8 +44,22 @@ def main():
     con = connect()
 
     # 1. Area table for the dashboard (all 542 areas).
+    #    Colour columns for the dashboard: one neutral grey ramp for the gap score
+    #    (four equal-count bands, darker = bigger gap) and one orange accent for the top-20.
     export_query(con, """
-        select * from main.mart_area_gap_score order by area_id
+        select
+            *,
+            case when is_top20 then 'Top-20 gap area' else 'Other area' end as candidate,
+            case
+                when is_top20 then '#F47230'
+                when not is_scored then '#EFEFEF'
+                else case ntile(4) over (partition by is_scored order by gap_score)
+                    when 1 then '#D9D9D9' when 2 then '#B3B3B3' when 3 then '#8C8C8C' else '#595959'
+                end
+            end as map_colour,
+            case when is_top20 then '#F47230' else '#A6A6A6' end as accent_colour
+        from main.mart_area_gap_score
+        order by area_id
     """, BI_DATA / "area_gap_score.csv")
 
     # 2. Backtest table.

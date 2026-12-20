@@ -1,0 +1,5 @@
+expression DataFolder = "C:\path\to\berlin-ev-charging-coverage-gap-mart\bi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5304881c-cb37-41a7-81f3-ace681281939
+
+	annotation PBI_ResultType = Text
+
