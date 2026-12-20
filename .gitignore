@@ -46,7 +46,18 @@ logs/*.log
 # ---------------------------------------------------------------
 !.gitkeep
 
-# --- UNCOMMENT BELOW WHEN SPAWNING PUBLIC PORTFOLIO REPOS ---
-# docs/project_tracker.md
-# docs/study_guide.md
+# --- PUBLIC PORTFOLIO BLOCK (local-only files) ---
+docs/project_tracker.md
+docs/study_guide.md
+INTERVIEW_CHEAT_SHEET.md
 # --- END PUBLIC PORTFOLIO BLOCK ---
+
+# ---------------------------------------------------------------
+# Small, licence-friendly exports that the dashboard and workbook read
+# ---------------------------------------------------------------
+!bi/data/
+!bi/data/*.csv
+!excel/top20_sites.csv
+!data/samples/
+!data/samples/*.csv
+
