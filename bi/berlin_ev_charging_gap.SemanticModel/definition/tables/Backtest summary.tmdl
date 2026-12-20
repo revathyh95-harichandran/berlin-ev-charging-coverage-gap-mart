@@ -1,9 +1,9 @@
 table 'Backtest summary'
-	lineageTag: 5ac2ec8a-e551-4f02-be9d-d24d171bf8e0
+	lineageTag: 8d82ed25-e645-438b-8307-edc3c7003b79
 
 	column ranking
 		dataType: string
-		lineageTag: a912ffa0-48f6-4c02-a212-f38e5d550fc2
+		lineageTag: f1234410-bf52-46c9-a2bb-defe3369189b
 		summarizeBy: none
 		sourceColumn: ranking
 
@@ -12,7 +12,7 @@ table 'Backtest summary'
 	column precision_at_50
 		dataType: double
 		formatString: 0%
-		lineageTag: 567868f7-b768-4002-b44a-ec0fbab50fc6
+		lineageTag: 47fe3717-77e5-45d9-983b-598c46a833c0
 		summarizeBy: sum
 		sourceColumn: precision_at_50
 
@@ -21,7 +21,7 @@ table 'Backtest summary'
 	column spearman
 		dataType: double
 		formatString: 0.00
-		lineageTag: 4b1906fb-4d60-4f82-8010-c8641bcc9392
+		lineageTag: b91c8e4f-0acb-47b7-8b0b-75788878b68b
 		summarizeBy: sum
 		sourceColumn: spearman
 
@@ -30,7 +30,7 @@ table 'Backtest summary'
 	column roc_auc
 		dataType: double
 		formatString: 0.00
-		lineageTag: 9070fc54-6d98-4f78-b171-72806b181b83
+		lineageTag: 15e917b3-a2a6-4a40-bb7a-00f983f976bc
 		summarizeBy: sum
 		sourceColumn: roc_auc
 

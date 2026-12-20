@@ -57,6 +57,14 @@ def main():
                     when 1 then '#D9D9D9' when 2 then '#B3B3B3' when 3 then '#8C8C8C' else '#595959'
                 end
             end as map_colour,
+            case
+                when is_top20 then '1 Top-20 gap'
+                when not is_scored then '6 Not scored'
+                else case ntile(4) over (partition by is_scored order by gap_score)
+                    when 4 then '2 Large gap' when 3 then '3 Medium gap'
+                    when 2 then '4 Small gap' else '5 Well supplied'
+                end
+            end as gap_band,
             case when is_top20 then '#F47230' else '#A6A6A6' end as accent_colour
         from main.mart_area_gap_score
         order by area_id

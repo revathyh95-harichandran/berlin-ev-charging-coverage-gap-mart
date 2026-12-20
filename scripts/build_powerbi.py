@@ -4,7 +4,7 @@ The project skeleton (bi/berlin_ev_charging_gap.pbip) was saved once from Power 
 Desktop; this script adds:
   - the semantic model: a DataFolder parameter, two import tables read from bi/data/*.csv
     (types set with the en-US culture so "2.06" stays 2.06 on any PC), and the measures
-  - one 16:9 report page: title, district slicer, four KPI cards, the scatter "map",
+  - one 16:9 report page: title, district slicer, four KPI cards, the planning-area Shape Map,
     the top-20 table, supply vs demand scatter, backtest bar chart and a source footnote
 
 Open bi/berlin_ev_charging_gap.pbip in Power BI Desktop and press Refresh to load the data.
@@ -22,6 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 BI_DIR = REPO_ROOT / "bi"
 MODEL_DIR = BI_DIR / "berlin_ev_charging_gap.SemanticModel" / "definition"
 REPORT_DIR = BI_DIR / "berlin_ev_charging_gap.Report" / "definition"
+MAP_FILE = BI_DIR / "maps" / "berlin_lor_2021.json"  # written by scripts/export_map.py
 PAGE_NAME = "f7789be73a9e8ebc0d1e"
 VISUAL_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json"
 
@@ -73,6 +74,7 @@ AREA_COLUMNS = [
     ("is_top20", "type logical", "boolean", None, "none"),
     ("candidate", "type text", "string", None, "none"),
     ("map_colour", "type text", "string", None, "none"),
+    ("gap_band", "type text", "string", None, "none"),
     ("accent_colour", "type text", "string", None, "none"),
 ]
 
@@ -286,30 +288,85 @@ def axis(show, title_text=None, start=None, end=None):
     return [{"properties": props}]
 
 
-def scatter_map(name, x, y, w, h, z):
+# Gap bands on the map: a grey ramp (darker = bigger gap) and the orange accent for the top-20.
+GAP_BAND_COLOURS = {
+    "1 Top-20 gap": ACCENT,
+    "2 Large gap": "#595959",
+    "3 Medium gap": "#8C8C8C",
+    "4 Small gap": "#B3B3B3",
+    "5 Well supplied": "#D9D9D9",
+    "6 Not scored": "#F2F2F2",
+}
+
+
+def map_key(name, x, y, w, h, z):
+    """A one-line colour key under the map: a coloured square plus a label per gap band."""
+    runs = []
+    for band, hex_code in GAP_BAND_COLOURS.items():
+        runs.append({"value": "\u25a0 ", "textStyle": {"fontSize": "10pt", "color": hex_code}})
+        runs.append({"value": band.split(" ", 1)[1] + "    ", "textStyle": {"fontSize": "8pt", "color": INK_2}})
     return container(name, x, y, w, h, z, {
-        "visualType": "scatterChart",
+        "visualType": "textbox",
+        "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": runs}]}}]},
+        "visualContainerObjects": {"background": [{"properties": {"show": lit(False)}}]},
+    })
+
+
+def shape_map(name, x, y, w, h, z):
+    """Interactive map of the 542 planning areas (custom TopoJSON), coloured by gap band."""
+    tooltips = [
+        (col("Areas", "area_name"), "Areas.area_name", "Planning area"),
+        (col("Areas", "district_name"), "Areas.district_name", "District"),
+        (col("Areas", "gap_band"), "Areas.gap_band", "Gap band"),
+        (agg("Areas", "gap_score"), "Sum(Areas.gap_score)", "Gap score"),
+        (agg("Areas", "residents"), "Sum(Areas.residents)", "Residents"),
+        (agg("Areas", "n_charge_points"), "Sum(Areas.n_charge_points)", "Charge points"),
+        (agg("Areas", "coverage_share"), "Sum(Areas.coverage_share)", "Coverage 300 m"),
+    ]
+    return container(name, x, y, w, h, z, {
+        "visualType": "shapeMap",
         "query": {"queryState": {
-            "Category": {"projections": [projection(col("Areas", "area_name"), "Areas.area_name", "Planning area")]},
-            "X": {"projections": [projection(agg("Areas", "centroid_x"), "Sum(Areas.centroid_x)", "Easting (m)")]},
-            "Y": {"projections": [projection(agg("Areas", "centroid_y"), "Sum(Areas.centroid_y)", "Northing (m)")]},
-            "Size": {"projections": [projection(agg("Areas", "residents"), "Sum(Areas.residents)", "Residents")]},
-            "Tooltips": {"projections": [
-                projection(agg("Areas", "gap_score"), "Sum(Areas.gap_score)", "Gap score"),
-                projection(agg("Areas", "n_charge_points"), "Sum(Areas.n_charge_points)", "Charge points"),
-            ]},
+            "Category": {"projections": [projection(col("Areas", "area_id"), "Areas.area_id", "Planning area id")]},
+            "Tooltips": {"projections": [projection(f, q, n) for f, q, n in tooltips]},
         }},
         "objects": {
+            "shape": [{"properties": {
+                "map": {"geoJson": {
+                    "type": lit("packaged"),
+                    "name": lit(MAP_FILE.name),
+                    "content": {"expr": {"ResourcePackageItem": {
+                        "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": MAP_FILE.name}}},
+                }},
+                "projectionEnum": lit("mercator"),
+            }}],
+            # Each area takes its colour from the map_colour column (grey gap band or orange top-20).
+            # A legend field would group the areas, which this visual does not colour reliably.
             "dataPoint": field_colour("Areas", "map_colour"),
-            "categoryAxis": axis(False, start=369000, end=417000),
-            "valueAxis": axis(False, start=5798000, end=5839000),
-            "legend": [{"properties": {"show": lit(False)}}],
-            "bubbles": [{"properties": {"bubbleSize": {"expr": {"Literal": {"Value": "-22L"}}}}}],
         },
         "visualContainerObjects": title(
-            "Where is Berlin short of chargers? Area centres, size = residents, darker = bigger gap, "
-            "orange = top-20 gap area"),
+            "Where is Berlin short of chargers? Planning areas by gap score (hover for details)"),
+        "drillFilterOtherVisuals": True,
     })
+
+
+def register_map_file():
+    """Copy the TopoJSON into the report and list it as a registered resource."""
+    resources = REPORT_DIR.parent / "StaticResources" / "RegisteredResources"
+    if resources.exists():
+        shutil.rmtree(resources)
+    resources.mkdir(parents=True)
+    shutil.copyfile(MAP_FILE, resources / MAP_FILE.name)
+
+    report_file = REPORT_DIR / "report.json"
+    report = json.loads(report_file.read_text(encoding="utf-8"))
+    packages = [p for p in report.get("resourcePackages", []) if p["name"] != "RegisteredResources"]
+    packages.append({
+        "name": "RegisteredResources",
+        "type": "RegisteredResources",
+        "items": [{"name": MAP_FILE.name, "path": MAP_FILE.name, "type": "ShapeMap"}],
+    })
+    report["resourcePackages"] = packages
+    report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def top20_table(name, x, y, w, h, z):
@@ -437,7 +494,8 @@ def write_report():
         card("kpiPer1000", 334, 66, 298, 84, 4000, "Charge points per 1,000 residents"),
         card("kpiZeroAreas", 648, 66, 298, 84, 5000, "Areas with zero charge points"),
         card("kpiCoverage", 962, 66, 298, 84, 6000, "Median coverage within 300 m"),
-        scatter_map("gapMap", 20, 166, 520, 506, 7000),
+        shape_map("gapMap", 20, 166, 520, 478, 7000),
+        map_key("mapKey", 20, 646, 520, 28, 7500),
         top20_table("top20Table", 556, 166, 704, 250, 8000),
         supply_demand("supplyDemand", 556, 432, 344, 240, 9000),
         backtest_bar("backtestBar", 916, 432, 344, 240, 10000),
@@ -451,6 +509,7 @@ def write_report():
 
 def main():
     write_model()
+    register_map_file()
     write_report()
     print("Power BI project files written to bi/")
 

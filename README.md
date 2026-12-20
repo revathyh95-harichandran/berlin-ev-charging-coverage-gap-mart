@@ -56,7 +56,10 @@ public charge points that were actually commissioned from 2023-01-01. The full w
 [docs/evaluation.md](docs/evaluation.md), and the numbers are in the results below.
 
 **6. Deployment.** The marts are exported to `bi/data/*.csv`. A one-page Power BI report reads
-those files, so it opens on any PC. An Excel workbook turns the top-20 areas into a 10-year cash
+those files, so it opens on any PC. Its main visual is an interactive Shape Map of the 542
+planning areas. It uses a TopoJSON file that `scripts/export_map.py` builds from the same
+outlines, so it needs no online map service. Hover shows each area's details, and the district
+slicer filters it. An Excel workbook turns the top-20 areas into a 10-year cash
 flow per site, and a macro runs all three use scenarios in one click.
 
 ## Gap map
@@ -135,7 +138,9 @@ python scripts/export_marts.py && python scripts/evaluate_backtest.py && pytest
 
 Put the five source files into `data/raw/` first (see [data/SOURCES.md](data/SOURCES.md)).
 Open `bi/berlin_ev_charging_gap.pbix` (or the `.pbip` project). If the CSV folder is
-different on your PC, change the `DataFolder` parameter and refresh.
+different on your PC, change the `DataFolder` parameter and refresh. The map is Power BI's Shape
+Map visual, which is still a preview feature: turn on Options → Preview features → "Shape map
+visual" in Power BI Desktop once, then restart it.
 
 ## Repository layout
 
@@ -144,7 +149,7 @@ ingestion/load.py       read the public files and load them into DuckDB (dlt + g
 dbt_project/            staging, intermediate and mart models, tests, score settings
 scripts/                exports, backtest, figures, workbook and Power BI builders
 tests/                  pytest for loading, the spatial join and the backtest
-bi/                     Power BI report (.pbix and .pbip) and its CSV data
+bi/                     Power BI report (.pbix and .pbip), its CSV data and the area map (maps/)
 excel/                  business case workbook, VBA source, top-20 CSV
 docs/                   evaluation and screenshots
 data/SOURCES.md         sources, licences and credits (raw files stay local)

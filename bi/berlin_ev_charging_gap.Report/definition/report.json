@@ -50,6 +50,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "berlin_lor_2021.json",
+          "path": "berlin_lor_2021.json",
+          "type": "ShapeMap"
+        }
+      ]
     }
   ],
   "settings": {

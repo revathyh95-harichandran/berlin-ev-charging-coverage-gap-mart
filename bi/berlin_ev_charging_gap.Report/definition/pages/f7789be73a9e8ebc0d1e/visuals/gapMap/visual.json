@@ -5,15 +5,34 @@
     "x": 20,
     "y": 166,
     "z": 7000,
-    "height": 506,
+    "height": 478,
     "width": 520,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "shapeMap",
     "query": {
       "queryState": {
         "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Areas"
+                    }
+                  },
+                  "Property": "area_id"
+                }
+              },
+              "queryRef": "Areas.area_id",
+              "nativeQueryRef": "Planning area id",
+              "displayName": "Planning area id"
+            }
+          ]
+        },
+        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -28,37 +47,38 @@
               },
               "queryRef": "Areas.area_name",
               "nativeQueryRef": "Planning area",
-              "active": true,
               "displayName": "Planning area"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
+            },
             {
               "field": {
-                "Aggregation": {
+                "Column": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Areas"
-                        }
-                      },
-                      "Property": "residents"
+                    "SourceRef": {
+                      "Entity": "Areas"
                     }
                   },
-                  "Function": 0
+                  "Property": "district_name"
                 }
               },
-              "queryRef": "Sum(Areas.residents)",
-              "nativeQueryRef": "Residents",
-              "displayName": "Residents"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+              "queryRef": "Areas.district_name",
+              "nativeQueryRef": "District",
+              "displayName": "District"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Areas"
+                    }
+                  },
+                  "Property": "gap_band"
+                }
+              },
+              "queryRef": "Areas.gap_band",
+              "nativeQueryRef": "Gap band",
+              "displayName": "Gap band"
+            },
             {
               "field": {
                 "Aggregation": {
@@ -89,6 +109,26 @@
                           "Entity": "Areas"
                         }
                       },
+                      "Property": "residents"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Areas.residents)",
+              "nativeQueryRef": "Residents",
+              "displayName": "Residents"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Areas"
+                        }
+                      },
                       "Property": "n_charge_points"
                     }
                   },
@@ -98,11 +138,7 @@
               "queryRef": "Sum(Areas.n_charge_points)",
               "nativeQueryRef": "Charge points",
               "displayName": "Charge points"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
+            },
             {
               "field": {
                 "Aggregation": {
@@ -113,46 +149,61 @@
                           "Entity": "Areas"
                         }
                       },
-                      "Property": "centroid_x"
+                      "Property": "coverage_share"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Areas.centroid_x)",
-              "nativeQueryRef": "Easting (m)",
-              "active": true,
-              "displayName": "Easting (m)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Areas"
-                        }
-                      },
-                      "Property": "centroid_y"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Areas.centroid_y)",
-              "nativeQueryRef": "Northing (m)",
-              "displayName": "Northing (m)"
+              "queryRef": "Sum(Areas.coverage_share)",
+              "nativeQueryRef": "Coverage 300 m",
+              "displayName": "Coverage 300 m"
             }
           ]
         }
       }
     },
     "objects": {
+      "shape": [
+        {
+          "properties": {
+            "map": {
+              "geoJson": {
+                "type": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'packaged'"
+                    }
+                  }
+                },
+                "name": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'berlin_lor_2021.json'"
+                    }
+                  }
+                },
+                "content": {
+                  "expr": {
+                    "ResourcePackageItem": {
+                      "PackageName": "RegisteredResources",
+                      "PackageType": 1,
+                      "ItemName": "berlin_lor_2021.json"
+                    }
+                  }
+                }
+              }
+            },
+            "projectionEnum": {
+              "expr": {
+                "Literal": {
+                  "Value": "'mercator'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -188,136 +239,6 @@
             ]
           }
         }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "369000D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "417000D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "5798000D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "5839000D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-22L"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -334,7 +255,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where is Berlin short of chargers? Area centres, size = residents, darker = bigger gap, orange = top-20 gap area'"
+                  "Value": "'Where is Berlin short of chargers? Planning areas by gap score (hover for details)'"
                 }
               }
             },
@@ -359,6 +280,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

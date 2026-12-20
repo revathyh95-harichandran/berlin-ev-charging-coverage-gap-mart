@@ -1,25 +1,25 @@
 table Areas
-	lineageTag: 6bcdc4c7-bc67-4999-aad2-5561836e9e99
+	lineageTag: e5bb2b76-c3d4-4c7b-b36e-5353045dca21
 
 	measure 'Public charge points' = SUM ( Areas[n_charge_points] )
 		formatString: #,0
-		lineageTag: 14fa9291-515b-4f4c-9a91-2bf080c428c6
+		lineageTag: 98e40988-593c-48d8-baa8-74e9fa044cb4
 
 	measure 'Charge points per 1,000 residents' = DIVIDE ( SUM ( Areas[n_charge_points] ) * 1000, SUM ( Areas[residents] ) )
 		formatString: 0.00
-		lineageTag: 93a6d434-3a83-4da8-b7a7-6c8551587466
+		lineageTag: 831a0920-8703-4653-8dbb-28076b553886
 
 	measure 'Areas with zero charge points' = CALCULATE ( COUNTROWS ( Areas ), Areas[n_charge_points] = 0 ) + 0
 		formatString: #,0
-		lineageTag: 78a7aa34-89f2-418f-9102-2cfc48970f1a
+		lineageTag: 429b9c3a-d07c-4a6e-8f85-6004913e002d
 
 	measure 'Median coverage within 300 m' = MEDIAN ( Areas[coverage_share] )
 		formatString: 0%
-		lineageTag: 67e403e1-bc22-483b-8361-3a9c3a9c9403
+		lineageTag: db5169e4-c9e7-4926-a27c-5fbc59398300
 
 	column area_id
 		dataType: string
-		lineageTag: 69f752b3-67fe-40e6-9e7a-dcc185a83c18
+		lineageTag: 085618a6-a796-4d3c-bd4e-c20fda6ba056
 		summarizeBy: none
 		sourceColumn: area_id
 
@@ -27,7 +27,7 @@ table Areas
 
 	column area_name
 		dataType: string
-		lineageTag: f93e0c96-8c71-430c-bf9f-202bc0fcda9e
+		lineageTag: 7478a0d0-0918-4bd0-b503-b0f3a7ceeb2e
 		summarizeBy: none
 		sourceColumn: area_name
 
@@ -35,7 +35,7 @@ table Areas
 
 	column region_name
 		dataType: string
-		lineageTag: 4982eda5-8c09-4bee-82b7-8e1a725101c7
+		lineageTag: eb0ef321-b854-4a78-afbe-a0be5fdd1e6e
 		summarizeBy: none
 		sourceColumn: region_name
 
@@ -43,7 +43,7 @@ table Areas
 
 	column district_id
 		dataType: string
-		lineageTag: 408788ef-97ec-4caa-a660-bb678c8a39eb
+		lineageTag: 7b028b32-2764-4ef5-b368-828577ee89b0
 		summarizeBy: none
 		sourceColumn: district_id
 
@@ -51,7 +51,7 @@ table Areas
 
 	column district_name
 		dataType: string
-		lineageTag: 6b95412b-abc6-4361-aa1b-1554f898b4fc
+		lineageTag: afea3138-806a-4c34-ae26-106922c23574
 		summarizeBy: none
 		sourceColumn: district_name
 
@@ -60,7 +60,7 @@ table Areas
 	column area_km2
 		dataType: double
 		formatString: 0.00
-		lineageTag: 480f142a-8636-4ddf-a045-0f09b2589b91
+		lineageTag: 2753db45-e1bd-4fd6-ad64-7669e0728634
 		summarizeBy: sum
 		sourceColumn: area_km2
 
@@ -69,7 +69,7 @@ table Areas
 	column centroid_x
 		dataType: double
 		formatString: 0
-		lineageTag: e5da47d1-04e5-44a2-a03f-0e2aba653ac7
+		lineageTag: 79f11eff-1a82-4d50-9063-6205f2cac2bc
 		summarizeBy: sum
 		sourceColumn: centroid_x
 
@@ -78,7 +78,7 @@ table Areas
 	column centroid_y
 		dataType: double
 		formatString: 0
-		lineageTag: bcc69e45-5ab7-44a3-974d-88890a384fcf
+		lineageTag: bea008a4-2035-404c-9a6e-910f55a712ad
 		summarizeBy: sum
 		sourceColumn: centroid_y
 
@@ -87,7 +87,7 @@ table Areas
 	column residents
 		dataType: int64
 		formatString: #,0
-		lineageTag: 01950383-fa15-4536-8599-9c91f4fb455b
+		lineageTag: 394c926a-9a56-4d95-9935-240d4f9487d8
 		summarizeBy: sum
 		sourceColumn: residents
 
@@ -96,7 +96,7 @@ table Areas
 	column residents_per_km2
 		dataType: double
 		formatString: #,0
-		lineageTag: b4594e63-7339-4b9d-a926-cd6e0e27a9c7
+		lineageTag: e44ad8dd-be67-4ecd-a2a8-2099abd21c60
 		summarizeBy: sum
 		sourceColumn: residents_per_km2
 
@@ -105,7 +105,7 @@ table Areas
 	column traffic_vehicle_km_per_km2
 		dataType: double
 		formatString: #,0
-		lineageTag: 0cf7e113-2de8-4170-ad1b-9f7b77f92219
+		lineageTag: 425579bf-a36a-4d1f-95ce-bcbd2a5472e5
 		summarizeBy: sum
 		sourceColumn: traffic_vehicle_km_per_km2
 
@@ -114,7 +114,7 @@ table Areas
 	column n_supermarkets
 		dataType: int64
 		formatString: 0
-		lineageTag: 1ddaba54-2837-4b17-92f1-188520946035
+		lineageTag: a5855ac3-3e8c-4651-870d-074421fe01cf
 		summarizeBy: sum
 		sourceColumn: n_supermarkets
 
@@ -123,7 +123,7 @@ table Areas
 	column n_shopping
 		dataType: int64
 		formatString: 0
-		lineageTag: b0e6136c-115d-4255-90f2-0a8e06428270
+		lineageTag: b3b432b2-666c-41bb-9437-254c7fdd9a31
 		summarizeBy: sum
 		sourceColumn: n_shopping
 
@@ -132,7 +132,7 @@ table Areas
 	column n_parking
 		dataType: int64
 		formatString: 0
-		lineageTag: b267b689-8f95-42c9-9428-9fb730f04861
+		lineageTag: bd576008-3d4f-4a6e-ad70-d7e8121e8204
 		summarizeBy: sum
 		sourceColumn: n_parking
 
@@ -141,7 +141,7 @@ table Areas
 	column stops_per_km2
 		dataType: double
 		formatString: 0.0
-		lineageTag: c8c1e00e-6ee2-4b8b-84ad-9c8aed5d6b4a
+		lineageTag: 935efbce-9ce7-4e6e-ad5c-12aa1bb1c54a
 		summarizeBy: sum
 		sourceColumn: stops_per_km2
 
@@ -150,7 +150,7 @@ table Areas
 	column n_stations
 		dataType: int64
 		formatString: 0
-		lineageTag: dedf83c1-d097-4e17-83f7-3bb5aab0299e
+		lineageTag: fd659e9e-ca8c-4326-a26b-2118df492329
 		summarizeBy: sum
 		sourceColumn: n_stations
 
@@ -159,7 +159,7 @@ table Areas
 	column n_charge_points
 		dataType: int64
 		formatString: 0
-		lineageTag: 57173020-c867-45b3-b6c8-fc5675644275
+		lineageTag: 53292e1e-0a43-48b7-9724-a688268f349a
 		summarizeBy: sum
 		sourceColumn: n_charge_points
 
@@ -168,7 +168,7 @@ table Areas
 	column total_kw
 		dataType: double
 		formatString: #,0
-		lineageTag: 73b6bd9a-bda3-4430-8a4b-b27ca7d0a139
+		lineageTag: 73186f90-b1ce-4a1c-b389-de66470c0b18
 		summarizeBy: sum
 		sourceColumn: total_kw
 
@@ -177,7 +177,7 @@ table Areas
 	column charge_points_per_1000
 		dataType: double
 		formatString: 0.00
-		lineageTag: 47d1ed19-c34c-4fc6-9380-6813709b1d11
+		lineageTag: 85c7272d-adb9-49fb-95a5-f18ab166e044
 		summarizeBy: sum
 		sourceColumn: charge_points_per_1000
 
@@ -186,7 +186,7 @@ table Areas
 	column kw_per_1000
 		dataType: double
 		formatString: 0.0
-		lineageTag: f44ad8ba-ff7f-45f2-8919-f29744183a41
+		lineageTag: 39ca59ef-e51b-4b0e-a475-50ee61912efe
 		summarizeBy: sum
 		sourceColumn: kw_per_1000
 
@@ -195,7 +195,7 @@ table Areas
 	column n_operators
 		dataType: int64
 		formatString: 0
-		lineageTag: 4d11b74d-d323-4354-956e-0ad3374300a1
+		lineageTag: a4a32d4c-a016-4f74-8e38-65b9036a2659
 		summarizeBy: sum
 		sourceColumn: n_operators
 
@@ -204,7 +204,7 @@ table Areas
 	column hhi
 		dataType: double
 		formatString: #,0
-		lineageTag: f7fe1524-9111-46e1-a8ee-38e563363b1a
+		lineageTag: abfeb919-120b-464c-8fe4-8645939ac213
 		summarizeBy: sum
 		sourceColumn: hhi
 
@@ -213,7 +213,7 @@ table Areas
 	column coverage_share
 		dataType: double
 		formatString: 0%
-		lineageTag: 223fd319-bdf3-4f2d-a419-5109fee3306f
+		lineageTag: d9f22986-19da-46a1-b664-0d9f608303d2
 		summarizeBy: sum
 		sourceColumn: coverage_share
 
@@ -221,7 +221,7 @@ table Areas
 
 	column is_scored
 		dataType: boolean
-		lineageTag: e8292593-02d9-40f0-8c71-5c16d2597d1d
+		lineageTag: 2c512451-d08a-4f14-8b1a-e40a5540d9b6
 		summarizeBy: none
 		sourceColumn: is_scored
 
@@ -230,7 +230,7 @@ table Areas
 	column demand_index
 		dataType: double
 		formatString: 0.00
-		lineageTag: 21be4725-bac7-496e-915c-dba30d4c9994
+		lineageTag: 6d65628e-3254-4512-bfea-0107cd8498d1
 		summarizeBy: sum
 		sourceColumn: demand_index
 
@@ -239,7 +239,7 @@ table Areas
 	column supply_index
 		dataType: double
 		formatString: 0.00
-		lineageTag: 9deebf70-aa44-4561-9089-8e6ed85a59f0
+		lineageTag: 8f414051-f826-45b2-a63a-bb5a7ca8f4cc
 		summarizeBy: sum
 		sourceColumn: supply_index
 
@@ -248,7 +248,7 @@ table Areas
 	column gap_score
 		dataType: double
 		formatString: 0.00
-		lineageTag: 09f254c4-3218-4302-bf5c-a1208eb70405
+		lineageTag: f512ec0b-81e5-483d-b5b3-96bd7219c2a7
 		summarizeBy: sum
 		sourceColumn: gap_score
 
@@ -257,7 +257,7 @@ table Areas
 	column gap_rank
 		dataType: int64
 		formatString: 0
-		lineageTag: 8ecbbcc0-c548-4cc2-8cf7-1f5d709b2196
+		lineageTag: 0bde28cf-1d8c-416d-bfe9-91ef8f6ad524
 		summarizeBy: none
 		sourceColumn: gap_rank
 
@@ -265,7 +265,7 @@ table Areas
 
 	column is_top20
 		dataType: boolean
-		lineageTag: 741dffd5-543d-4a89-a7e9-ce0c12ec8f46
+		lineageTag: 1c99dd79-f2cc-4b19-b575-4e67e2d9ed58
 		summarizeBy: none
 		sourceColumn: is_top20
 
@@ -273,7 +273,7 @@ table Areas
 
 	column candidate
 		dataType: string
-		lineageTag: 54d21d87-a6fd-43bf-8038-403e405f40ef
+		lineageTag: f6ff64a1-dd43-41fb-906d-3e44a0144e7d
 		summarizeBy: none
 		sourceColumn: candidate
 
@@ -281,7 +281,7 @@ table Areas
 
 	column map_colour
 		dataType: string
-		lineageTag: 418fcb16-290c-4c5e-abef-9ffbc247d23c
+		lineageTag: 430c3c56-4b79-45e4-acdd-51f288c6cf98
 		summarizeBy: none
 		sourceColumn: map_colour
 
@@ -289,9 +289,17 @@ table Areas
 
 	column accent_colour
 		dataType: string
-		lineageTag: fbd67496-5426-44ed-8b96-663ad661d9c3
+		lineageTag: 64a17387-e25f-432e-bc4b-6ca77f3fa4df
 		summarizeBy: none
 		sourceColumn: accent_colour
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap_band
+		dataType: string
+		lineageTag: 7098ff69-08fa-4dbe-9915-c77dd7046a98
+		summarizeBy: none
+		sourceColumn: gap_band
 
 		annotation SummarizationSetBy = Automatic
 
@@ -299,9 +307,9 @@ table Areas
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "area_gap_score.csv"), [Delimiter=",", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "area_gap_score.csv"), [Delimiter=",", Columns=33, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"area_id", type text}, {"area_name", type text}, {"region_name", type text}, {"district_id", type text}, {"district_name", type text}, {"area_km2", type number}, {"centroid_x", type number}, {"centroid_y", type number}, {"residents", Int64.Type}, {"residents_per_km2", type number}, {"traffic_vehicle_km_per_km2", type number}, {"n_supermarkets", Int64.Type}, {"n_shopping", Int64.Type}, {"n_parking", Int64.Type}, {"stops_per_km2", type number}, {"n_stations", Int64.Type}, {"n_charge_points", Int64.Type}, {"total_kw", type number}, {"charge_points_per_1000", type number}, {"kw_per_1000", type number}, {"n_operators", Int64.Type}, {"hhi", type number}, {"coverage_share", type number}, {"demand_index", type number}, {"supply_index", type number}, {"gap_score", type number}, {"gap_rank", Int64.Type}, {"candidate", type text}, {"map_colour", type text}, {"accent_colour", type text}}, "en-US"),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"area_id", type text}, {"area_name", type text}, {"region_name", type text}, {"district_id", type text}, {"district_name", type text}, {"area_km2", type number}, {"centroid_x", type number}, {"centroid_y", type number}, {"residents", Int64.Type}, {"residents_per_km2", type number}, {"traffic_vehicle_km_per_km2", type number}, {"n_supermarkets", Int64.Type}, {"n_shopping", Int64.Type}, {"n_parking", Int64.Type}, {"stops_per_km2", type number}, {"n_stations", Int64.Type}, {"n_charge_points", Int64.Type}, {"total_kw", type number}, {"charge_points_per_1000", type number}, {"kw_per_1000", type number}, {"n_operators", Int64.Type}, {"hhi", type number}, {"coverage_share", type number}, {"demand_index", type number}, {"supply_index", type number}, {"gap_score", type number}, {"gap_rank", Int64.Type}, {"candidate", type text}, {"map_colour", type text}, {"gap_band", type text}, {"accent_colour", type text}}, "en-US"),
 				    Logical = Table.TransformColumns(Typed, {{"is_scored", each _ = "True", type logical}, {"is_top20", each _ = "True", type logical}})
 				in
 				    Logical
