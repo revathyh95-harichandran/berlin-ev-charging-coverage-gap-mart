@@ -102,7 +102,7 @@ def draw_before_after(con):
         limit 10
     """).df()
 
-    mart = con.execute(f"""
+    mart = con.execute("""
         select
             area_name as "Planning area",
             district_name as "District",
@@ -114,9 +114,9 @@ def draw_before_after(con):
             round(gap_score, 2) as "Gap score",
             gap_rank as "Rank"
         from main.mart_area_gap_score
-        where area_id in ({", ".join("'" + a + "'" for a in raw["area_id"])})
+        where list_contains(?, area_id)
         order by gap_rank
-    """).df()
+    """, [list(raw["area_id"])]).df()
     raw = raw.drop(columns="area_id")
 
     fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(22, 3.9), dpi=150,

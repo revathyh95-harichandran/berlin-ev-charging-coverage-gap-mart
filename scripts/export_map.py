@@ -61,7 +61,8 @@ def main():
         polygons = row.geometry.geoms if isinstance(row.geometry, MultiPolygon) else [row.geometry]
         polygon_arcs = []
         for polygon in polygons:
-            assert isinstance(polygon, Polygon)
+            if not isinstance(polygon, Polygon):
+                raise TypeError(f"unexpected geometry type: {type(polygon).__name__}")
             # The map engine expects outer rings clockwise (holes anti-clockwise);
             # otherwise it fills the whole globe except the area.
             polygon = orient(polygon, sign=-1.0)

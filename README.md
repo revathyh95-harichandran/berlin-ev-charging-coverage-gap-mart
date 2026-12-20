@@ -1,12 +1,33 @@
-![Dashboard: where is Berlin short of public chargers?](docs/screenshots/dashboard.png)
+# Berlin EV Charging Coverage Gap Mart
 
-![Before and after: raw charging register rows next to the planning-area mart](docs/screenshots/before_after.png)
+[![CI](https://github.com/revathyh95-harichandran/berlin-ev-charging-coverage-gap-mart/actions/workflows/ci.yml/badge.svg)](https://github.com/revathyh95-harichandran/berlin-ev-charging-coverage-gap-mart/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.11-3776AB) ![DuckDB](https://img.shields.io/badge/DuckDB-spatial-FFF000) ![dbt](https://img.shields.io/badge/dbt-staging%20%E2%86%92%20marts%20%2B%20tests-FF694B) ![Power BI](https://img.shields.io/badge/Power%20BI-Shape%20Map-F2C811) ![Excel](https://img.shields.io/badge/Excel-VBA%20scenarios-217346)
 
-# Berlin EV charging coverage gap mart
+**A charging planner needs to know which Berlin areas are short of public chargers. I scored all 542
+planning areas: 28 have none. A backtest on 5,866 new charge points showed operators build where
+chargers already are.**
+
+| Power BI: where is Berlin short of public chargers? | Before → After: raw charging register vs. planning-area mart |
+|---|---|
+| ![Power BI dashboard](docs/screenshots/dashboard.png) | ![Before and after](docs/screenshots/before_after.png) |
+
+| | Before (raw public files) | After (this mart) |
+|---|---|---|
+| Charging register | 120,230 stations in Germany, title lines, German decimals, line breaks in addresses | **5,208** Berlin stations, each matched to exactly **one** of 542 planning areas |
+| Data problems | 2 duplicate station ids, 3 "Berlin" rows outside every area | Duplicates removed, outside rows counted in their own model |
+| "Where are chargers missing?" | Not visible | **28** areas with no public charger; top-20 gap areas at **0.35** charge points per 1,000 residents (median 1.55) |
+| "Does the score predict new sites?" | Untested | Backtest from 2022-12-31: ROC AUC **0.58** vs **0.75** for residents only. Areas with more chargers got more (Spearman +0.22) |
+| "Would a site pay back?" | Not modelled | Excel 10-year cash flow per top-20 site, one macro runs Low / Base / High (illustrative inputs) |
+
+**Stack:** Python (dlt, geopandas) · DuckDB spatial · dbt (staging → intermediate → marts, tests) ·
+Power BI (Shape Map, TMDL) · Excel + VBA · pytest
 
 **Problem:** a charging network planner needs to see which of Berlin's 542 planning areas have
 the biggest gap between charging demand and public chargers, and whether a new site there
 would pay back.
+
+Built by **Revathy Harichandran** · [LinkedIn](https://www.linkedin.com/in/revathy-harichandran) · [GitHub](https://github.com/revathyh95-harichandran)
+
+---
 
 ## KPIs
 

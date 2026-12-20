@@ -118,7 +118,8 @@ def build_sites(wb):
 
     with open(SITES_CSV, encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) == N_SITES, f"expected {N_SITES} sites, found {len(rows)}"
+    if len(rows) != N_SITES:
+        raise ValueError(f"expected {N_SITES} sites, found {len(rows)}")
 
     for i, site in enumerate(rows):
         r = 2 + i
