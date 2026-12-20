@@ -34,7 +34,7 @@ def export_query(con, sql, path):
     """Run a query and save the result as UTF-8 CSV (Berlin umlauts stay intact)."""
     frame = con.execute(sql).df()
     path.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(path, index=False, encoding="utf-8")
+    frame.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
     print(f"{path.relative_to(REPO_ROOT)}: {len(frame)} rows")
     return frame
 
@@ -55,10 +55,10 @@ def main():
     # 3. Headline numbers for the card row.
     export_query(con, """
         select
-            sum(n_charge_points) as public_charge_points,
-            sum(n_stations) as charging_stations,
+            cast(sum(n_charge_points) as integer) as public_charge_points,
+            cast(sum(n_stations) as integer) as charging_stations,
             round(1000.0 * sum(n_charge_points) / sum(residents), 2) as charge_points_per_1000_residents,
-            sum(case when n_charge_points = 0 then 1 else 0 end) as areas_with_zero_charge_points,
+            cast(sum(case when n_charge_points = 0 then 1 else 0 end) as integer) as areas_with_zero_charge_points,
             round(median(coverage_share), 3) as median_coverage_share,
             (select count(*) from main.stg_charge_points_excluded) as excluded_outside_berlin
         from main.mart_area_gap_score

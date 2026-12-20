@@ -109,7 +109,7 @@ def main():
         {"ranking": "Base rate (all areas)", "precision_at_50": results["base_rate"],
          "spearman": None, "roc_auc": 0.5},
     ])
-    summary.to_csv(REPO_ROOT / "bi" / "data" / "backtest_summary.csv", index=False, encoding="utf-8")
+    summary.to_csv(REPO_ROOT / "bi" / "data" / "backtest_summary.csv", index=False, encoding="utf-8", lineterminator="\n")
     (REPO_ROOT / "docs" / "evaluation_numbers.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
 
