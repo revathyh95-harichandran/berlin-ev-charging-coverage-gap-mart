@@ -60,7 +60,7 @@ def raw_dir(tmp_path):
         geometry=[LineString([(389500, 5818500), (391500, 5818500)])], crs=25833,
     ).to_file(raw / "verkehrsmengen_dtv_2019.geojson", driver="GeoJSON")
 
-    # OpenStreetMap layers as zipped shapefiles (WGS84, like the Geofabrik extract).
+    # OpenStreetMap layers as zipped shapefiles (WGS84, like the public OSM extract).
     shp_dir = tmp_path / "osm"
     shp_dir.mkdir()
     layers = {
