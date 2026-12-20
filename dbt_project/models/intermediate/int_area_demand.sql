@@ -8,11 +8,19 @@ with snapshots as (
 ),
 
 areas as (
-    select area_id, geom, area_km2 from {{ ref('stg_lor_areas') }}
+    select
+        area_id,
+        geom,
+        area_km2
+    from {{ ref('stg_lor_areas') }}
 ),
 
 residents as (
-    select s.snapshot, r.area_id, r.residents, r.reference_date
+    select
+        s.snapshot,
+        r.area_id,
+        r.residents,
+        r.reference_date
     from {{ ref('stg_residents') }} as r
     inner join snapshots as s
         on r.source_edition = s.residents_edition

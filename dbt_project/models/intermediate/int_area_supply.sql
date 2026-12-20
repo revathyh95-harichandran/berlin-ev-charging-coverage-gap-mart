@@ -8,7 +8,11 @@ with snapshots as (
 ),
 
 areas as (
-    select area_id, geom, area_km2 from {{ ref('stg_lor_areas') }}
+    select
+        area_id,
+        geom,
+        area_km2
+    from {{ ref('stg_lor_areas') }}
 ),
 
 -- Every station that existed at each snapshot date.
@@ -41,7 +45,11 @@ counts as (
 
 -- Market concentration (HHI, 0-10,000) from each operator's share of charge points.
 operator_points as (
-    select snapshot, area_id, operator_name, sum(n_charge_points) as operator_points
+    select
+        snapshot,
+        area_id,
+        operator_name,
+        sum(n_charge_points) as operator_points
     from stations
     group by snapshot, area_id, operator_name
 ),
@@ -55,7 +63,10 @@ operator_shares as (
 ),
 
 hhi as (
-    select snapshot, area_id, sum(share_pct * share_pct) as hhi
+    select
+        snapshot,
+        area_id,
+        sum(share_pct * share_pct) as hhi
     from operator_shares
     group by snapshot, area_id
 ),
@@ -85,7 +96,10 @@ coverage as (
 
 -- One row for every area in every snapshot, zero where there is nothing.
 grid as (
-    select s.snapshot, a.area_id, a.area_km2
+    select
+        s.snapshot,
+        a.area_id,
+        a.area_km2
     from snapshots as s
     cross join areas as a
 )

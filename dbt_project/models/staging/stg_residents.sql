@@ -8,6 +8,6 @@ with source as (
 select
     plr_id as area_id,
     cast(ew as integer) as residents,
-    last_day(strptime(cast(zeit as varchar) || '01', '%Y%m%d'))::date as reference_date,
+    cast(last_day(strptime(cast(zeit as varchar) || '01', '%Y%m%d')) as date) as reference_date,
     source_edition
 from source

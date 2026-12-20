@@ -12,5 +12,6 @@ select
         else 'coordinates outside the 542 planning areas'
     end as exclusion_reason
 from {{ ref('base_charge_points') }}
-where says_berlin
-  and area_id is null
+where
+    says_berlin
+    and area_id is null

@@ -15,8 +15,9 @@ new_points as (
         count(*) as new_stations,
         sum(n_charge_points) as new_charge_points
     from {{ ref('stg_charge_points') }}
-    where commissioning_date > cast('{{ var("backtest_cutoff_date") }}' as date)
-      and commissioning_date <= cast('{{ var("register_edition_date") }}' as date)
+    where
+        commissioning_date > cast('{{ var("backtest_cutoff_date") }}' as date)
+        and commissioning_date <= cast('{{ var("register_edition_date") }}' as date)
     group by area_id
 )
 
