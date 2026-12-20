@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_lor_areas
+    description: One row per LOR 2021 planning area with district, area in km² and centre point (EPSG:25833).
+    columns:
+      - name: area_id
+        tests: [not_null, unique]
+      - name: district_name
+        tests: [not_null]
+      - name: geom
+        tests: [not_null]
+
+  - name: stg_charge_points
+    description: Berlin charging stations (inside one of the 542 planning areas), cleaned types.
+    columns:
+      - name: charge_point_id
+        tests: [not_null, unique]
+      - name: area_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_lor_areas')
+                field: area_id
+      - name: commissioning_date
+        tests: [not_null]
+
+  - name: stg_charge_points_excluded
+    description: Rows that say Berlin but fall outside all planning areas; excluded and counted.
+
+  - name: stg_residents
+    columns:
+      - name: area_id
+        tests: [not_null]
+      - name: residents
+        tests: [not_null]
+
+  - name: stg_traffic_segments
+    columns:
+      - name: segment_id
+        tests: [not_null, unique]
+
+  - name: stg_osm_stops
+    columns:
+      - name: stop_id
+        tests: [not_null, unique]
+
+  - name: int_area_supply
+    tests:
+      - dbt_utils_free_unique_combination:
+          arguments:
+            columns: [snapshot, area_id]
+    columns:
+      - name: coverage_share
+        tests:
+          - not_null
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: int_area_demand
+    tests:
+      - dbt_utils_free_unique_combination:
+          arguments:
+            columns: [snapshot, area_id]
+
+  - name: mart_area_gap_score
+    description: One row per planning area with demand index, supply index, gap score, rank and top-20 flag.
+    columns:
+      - name: area_id
+        tests: [not_null, unique]
+      - name: coverage_share
+        tests:
+          - not_null
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: is_top20
+        tests: [not_null]
+
+  - name: mart_backtest
+    description: Score from data up to 2022-12-31 next to the charge points built from 2023-01-01.
+    columns:
+      - name: area_id
+        tests: [not_null, unique]
