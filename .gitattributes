@@ -8,3 +8,8 @@
 *.jpg  binary
 *.duckdb binary
 *.parquet binary
+
+# VBA source must keep Windows line endings so the editor can import it
+*.bas text eol=crlf
+*.xlsx binary
+*.xlsm binary

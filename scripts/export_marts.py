@@ -30,11 +30,12 @@ def connect():
     return con
 
 
-def export_query(con, sql, path):
-    """Run a query and save the result as UTF-8 CSV (Berlin umlauts stay intact)."""
+def export_query(con, sql, path, encoding="utf-8"):
+    """Run a query and save the result as UTF-8 CSV (Berlin umlauts stay intact).
+    The Excel file gets a byte-order mark (utf-8-sig) so Excel reads umlauts correctly."""
     frame = con.execute(sql).df()
     path.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
+    frame.to_csv(path, index=False, encoding=encoding, lineterminator="\n")
     print(f"{path.relative_to(REPO_ROOT)}: {len(frame)} rows")
     return frame
 
@@ -72,7 +73,7 @@ def main():
         from main.mart_area_gap_score
         where is_top20
         order by gap_rank
-    """, EXCEL_DIR / "top20_sites.csv")
+    """, EXCEL_DIR / "top20_sites.csv", encoding="utf-8-sig")
 
     con.close()
 

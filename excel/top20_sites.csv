@@ -1,4 +1,4 @@
-gap_rank,area_id,area_name,district_name,gap_score,residents,n_charge_points,coverage_share,n_operators,hhi
+﻿gap_rank,area_id,area_name,district_name,gap_score,residents,n_charge_points,coverage_share,n_operators,hhi
 1,02100106,Wassertorplatz,Friedrichshain-Kreuzberg,2.4319,4813,0.0,0.9069,0,
 2,11300620,Fennpfuhl Ost,Lichtenberg,2.3533,11346,2.0,0.5504,1,10000.0
 3,10200417,Zossener Straße,Marzahn-Hellersdorf,2.3461,8063,2.0,0.5958,1,10000.0
