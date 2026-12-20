@@ -28,7 +28,6 @@
               },
               "queryRef": "Areas.area_name",
               "nativeQueryRef": "Planning area",
-              "active": true,
               "displayName": "Planning area"
             }
           ]
@@ -53,7 +52,6 @@
               },
               "queryRef": "Sum(Areas.demand_index)",
               "nativeQueryRef": "Demand index (z-score)",
-              "active": true,
               "displayName": "Demand index (z-score)"
             }
           ]

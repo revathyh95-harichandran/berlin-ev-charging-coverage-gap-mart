@@ -28,7 +28,6 @@
               },
               "queryRef": "Areas.district_name",
               "nativeQueryRef": "District",
-              "active": true,
               "displayName": "District"
             }
           ]

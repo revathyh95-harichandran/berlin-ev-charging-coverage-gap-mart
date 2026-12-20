@@ -28,7 +28,6 @@
               },
               "queryRef": "Backtest summary.ranking",
               "nativeQueryRef": "Ranking",
-              "active": true,
               "displayName": "Ranking"
             }
           ]

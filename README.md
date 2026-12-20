@@ -137,8 +137,9 @@ python scripts/export_marts.py && python scripts/evaluate_backtest.py && pytest
 ```
 
 Put the five source files into `data/raw/` first (see [data/SOURCES.md](data/SOURCES.md)).
-Open `bi/berlin_ev_charging_gap.pbix` (or the `.pbip` project). If the CSV folder is
-different on your PC, change the `DataFolder` parameter and refresh. The map is Power BI's Shape
+Open `bi/berlin_ev_charging_gap.pbix` (or the `.pbip` project). The CSV folder stored in it is
+an example path: set the `DataFolder` parameter to your own `bi\data\` folder (Transform data →
+Edit parameters) and refresh. The map is Power BI's Shape
 Map visual, which is still a preview feature: turn on Options → Preview features → "Shape map
 visual" in Power BI Desktop once, then restart it.
 
@@ -154,6 +155,11 @@ excel/                  business case workbook, VBA source, top-20 CSV
 docs/                   evaluation and screenshots
 data/SOURCES.md         sources, licences and credits (raw files stay local)
 ```
+
+## Licence
+
+The code in this repository is under the MIT licence (see `LICENSE`). The data keeps the licences
+of its sources, listed below and in `data/SOURCES.md`.
 
 ## Data sources and credits
 

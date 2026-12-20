@@ -10,9 +10,10 @@ Desktop; this script adds:
 Open bi/berlin_ev_charging_gap.pbip in Power BI Desktop and press Refresh to load the data.
 
 Usage:
-    python scripts/build_powerbi.py
+    python scripts/build_powerbi.py --data-folder "C:\\your\\path\\berlin-ev-charging-coverage-gap-mart\\bi\\data\\"
 """
 
+import argparse
 import json
 import shutil
 import uuid
@@ -137,8 +138,11 @@ def quote(name):
     return f"'{name}'" if any(ch in name for ch in " ,-") else name
 
 
-def write_model():
-    data_folder = str(BI_DIR / "data") + "\\"
+# Neutral example path written into the shared project; pass --data-folder for your own PC.
+EXAMPLE_DATA_FOLDER = "C:\\path\\to\\berlin-ev-charging-coverage-gap-mart\\bi\\data\\"
+
+
+def write_model(data_folder):
     expressions = "\n".join([
         f'expression DataFolder = "{data_folder}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]',
         f"\tlineageTag: {tag()}",
@@ -508,7 +512,11 @@ def write_report():
 
 
 def main():
-    write_model()
+    parser = argparse.ArgumentParser(description="Write the Power BI project files.")
+    parser.add_argument("--data-folder", default=EXAMPLE_DATA_FOLDER,
+                        help="Folder with the exported CSV files, ending with a backslash.")
+    args = parser.parse_args()
+    write_model(args.data_folder)
     register_map_file()
     write_report()
     print("Power BI project files written to bi/")

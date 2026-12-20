@@ -1,9 +1,9 @@
 table 'Backtest summary'
-	lineageTag: 8d82ed25-e645-438b-8307-edc3c7003b79
+	lineageTag: 18f3072f-077b-40a9-93c7-d0d204f7511d
 
 	column ranking
 		dataType: string
-		lineageTag: f1234410-bf52-46c9-a2bb-defe3369189b
+		lineageTag: 5c1e77de-57da-4e5c-82f6-4f3edd9fa095
 		summarizeBy: none
 		sourceColumn: ranking
 
@@ -12,7 +12,7 @@ table 'Backtest summary'
 	column precision_at_50
 		dataType: double
 		formatString: 0%
-		lineageTag: 47fe3717-77e5-45d9-983b-598c46a833c0
+		lineageTag: 5bca3750-06b2-41ee-a779-212ec48e77aa
 		summarizeBy: sum
 		sourceColumn: precision_at_50
 
@@ -21,7 +21,7 @@ table 'Backtest summary'
 	column spearman
 		dataType: double
 		formatString: 0.00
-		lineageTag: b91c8e4f-0acb-47b7-8b0b-75788878b68b
+		lineageTag: 51ae17d1-ff51-4fbd-88eb-9521909e89a5
 		summarizeBy: sum
 		sourceColumn: spearman
 
@@ -30,7 +30,7 @@ table 'Backtest summary'
 	column roc_auc
 		dataType: double
 		formatString: 0.00
-		lineageTag: 15e917b3-a2a6-4a40-bb7a-00f983f976bc
+		lineageTag: 2a6ec3b9-d457-41bb-8fa3-60871456cfd1
 		summarizeBy: sum
 		sourceColumn: roc_auc
 
@@ -47,4 +47,3 @@ table 'Backtest summary'
 				    Typed
 
 	annotation PBI_ResultType = Table
-
