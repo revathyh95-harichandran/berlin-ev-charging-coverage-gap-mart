@@ -1,0 +1,50 @@
+name: berlin_ev_charging
+version: "1.0.0"
+config-version: 2
+profile: berlin_ev_charging
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# ---------------------------------------------------------------------------
+# Gap score settings. This is the one place to change the score.
+# Each demand driver gets a weight; equal weights by default.
+# ---------------------------------------------------------------------------
+vars:
+  # Date of the charging register edition used as "today".
+  register_edition_date: "2026-12-08"
+  # Backtest cut-off: the score only sees data up to this day.
+  backtest_cutoff_date: "2022-12-31"
+  # Residents source edition per snapshot.
+  residents_edition_current: "MSS 2025"
+  residents_edition_backtest: "MSS 2023"
+  # Coverage radius around each charging station, in metres.
+  coverage_radius_m: 300
+  # Areas with fewer residents than this get no score (per-resident rates are unstable).
+  min_residents_for_score: 100
+  # Number of areas flagged as candidates.
+  top_n_candidates: 20
+  # Demand driver weights (they are divided by their sum, so they need not add up to 1).
+  weight_residents_density: 1
+  weight_traffic_density: 1
+  weight_stops_density: 1
+
+models:
+  berlin_ev_charging:
+    staging:
+      +materialized: table
+      base:
+        +materialized: ephemeral
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  berlin_ev_charging:
+    +column_types:
+      district_id: varchar

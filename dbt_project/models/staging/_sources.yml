@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Public source files loaded as-is by ingestion/load.py.
+    schema: raw
+    tables:
+      - name: charging_register
+        description: Bundesnetzagentur charging register, rows in or near Berlin, original German text values.
+      - name: lor_planning_areas
+        description: Berlin LOR 2021 planning areas (542), geometry as WKT in EPSG:25833.
+      - name: residents
+        description: Residents per planning area from the Social Monitoring layers (two editions).
+      - name: traffic_segments
+        description: Average weekday traffic (DTV 2019) per road segment, geometry as WKT in EPSG:25833.
+      - name: osm_stops
+        description: OpenStreetMap supermarkets, shopping centres and car parks as points in EPSG:25833.

@@ -1,0 +1,11 @@
+# Copy this file to profiles.yml in the same folder (profiles.yml is gitignored).
+# The warehouse is a local DuckDB file; no passwords are needed.
+berlin_ev_charging:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse.duckdb
+      threads: 4
+      extensions:
+        - spatial
