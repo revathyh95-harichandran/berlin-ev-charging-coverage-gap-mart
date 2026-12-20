@@ -1,0 +1,4 @@
+ranking,precision_at_50,spearman,roc_auc
+Gap score (rule),0.94,-0.24725125634855116,0.5764632958469849
+Residents only (baseline),0.96,-0.06967106690884994,0.7496236606747543
+Base rate (all areas),0.9143389199255121,,0.5

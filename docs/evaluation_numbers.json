@@ -1,0 +1,23 @@
+{
+  "n_areas_scored": 537,
+  "n_areas_with_new_station": 491,
+  "base_rate": 0.9143389199255121,
+  "new_charge_points_total": 5866,
+  "rule_spearman": -0.24725125634855116,
+  "rule_spearman_p": 6.37307217755668e-09,
+  "rule_precision_at_50": 0.94,
+  "baseline_spearman": -0.06967106690884994,
+  "baseline_spearman_p": 0.10680889422451598,
+  "baseline_precision_at_50": 0.96,
+  "rule_spearman_vs_new_count": -0.10659827984815941,
+  "supply_at_cutoff_spearman": 0.21727462739694392,
+  "rule_roc_auc": 0.5764632958469849,
+  "baseline_roc_auc": 0.7496236606747543,
+  "logreg_roc_auc_cv": 0.6693969715753121,
+  "logreg_coefficients": {
+    "z_residents_density": 0.044716631302983645,
+    "z_traffic_density": 0.15575024349526267,
+    "z_stops_density": 0.5096006992338583,
+    "z_supply": 0.25029202642260834
+  }
+}

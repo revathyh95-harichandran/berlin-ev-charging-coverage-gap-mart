@@ -1,0 +1,81 @@
+"""Export the dbt marts to small CSV files for Power BI and Excel.
+
+Writes:
+  bi/data/area_gap_score.csv     one row per planning area (no geometry)
+  bi/data/backtest.csv           backtest rows per planning area
+  bi/data/backtest_summary.csv   rule vs baseline numbers (written by evaluate_backtest.py)
+  bi/data/kpi_cards.csv          the four headline numbers for the card row
+  excel/top20_sites.csv          the 20 candidate areas for the business case
+
+Operator names are never exported; only operator counts and HHI.
+
+Usage:
+    python scripts/export_marts.py
+"""
+
+from pathlib import Path
+
+import duckdb
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+WAREHOUSE = REPO_ROOT / "data" / "warehouse.duckdb"
+BI_DATA = REPO_ROOT / "bi" / "data"
+EXCEL_DIR = REPO_ROOT / "excel"
+
+
+def connect():
+    """Open the warehouse read-only and load the spatial extension."""
+    con = duckdb.connect(str(WAREHOUSE), read_only=True)
+    con.execute("load spatial")
+    return con
+
+
+def export_query(con, sql, path):
+    """Run a query and save the result as UTF-8 CSV (Berlin umlauts stay intact)."""
+    frame = con.execute(sql).df()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(path, index=False, encoding="utf-8")
+    print(f"{path.relative_to(REPO_ROOT)}: {len(frame)} rows")
+    return frame
+
+
+def main():
+    con = connect()
+
+    # 1. Area table for the dashboard (all 542 areas).
+    export_query(con, """
+        select * from main.mart_area_gap_score order by area_id
+    """, BI_DATA / "area_gap_score.csv")
+
+    # 2. Backtest table.
+    export_query(con, """
+        select * from main.mart_backtest order by area_id
+    """, BI_DATA / "backtest.csv")
+
+    # 3. Headline numbers for the card row.
+    export_query(con, """
+        select
+            sum(n_charge_points) as public_charge_points,
+            sum(n_stations) as charging_stations,
+            round(1000.0 * sum(n_charge_points) / sum(residents), 2) as charge_points_per_1000_residents,
+            sum(case when n_charge_points = 0 then 1 else 0 end) as areas_with_zero_charge_points,
+            round(median(coverage_share), 3) as median_coverage_share,
+            (select count(*) from main.stg_charge_points_excluded) as excluded_outside_berlin
+        from main.mart_area_gap_score
+    """, BI_DATA / "kpi_cards.csv")
+
+    # 4. The 20 candidate areas for the Excel business case.
+    export_query(con, """
+        select
+            gap_rank, area_id, area_name, district_name, gap_score, residents,
+            n_charge_points, coverage_share, n_operators, hhi
+        from main.mart_area_gap_score
+        where is_top20
+        order by gap_rank
+    """, EXCEL_DIR / "top20_sites.csv")
+
+    con.close()
+
+
+if __name__ == "__main__":
+    main()
